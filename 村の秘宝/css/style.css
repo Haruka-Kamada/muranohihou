@@ -1,0 +1,401 @@
+@charset "utf-8";
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Cinzel:wght@700&display=swap');
+
+/* ==========================================================================
+   Base Styles & Reset
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    height: 100%;
+}
+
+body {
+    font-family: "Shippori Mincho", serif;
+    min-height: 100vh;
+    height: 100%;
+    /* 深みのある夜空・重厚な暗紫グラデーション + 背景画像 */
+    background-image: 
+        radial-gradient(circle at 50% 20%, rgba(24, 20, 56, 0.88) 0%, rgba(15, 23, 42, 0.96) 60%, rgba(2, 6, 23, 0.99) 100%),
+        url('../img/kabe.png');
+    background-blend-mode: overlay;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #f8fafc;
+    overflow-x: hidden;
+}
+
+/* 秘宝発見時の暗転用オーバーレイ */
+#darkOverlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+body.is-dark #darkOverlay {
+    opacity: 1;
+}
+
+/* 全体を束ねるワイドフレーム (暗転時に上に浮かせる) */
+.page-wrapper {
+    position: relative;
+    z-index: 1;
+    width: 96%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   Section 1: Hero Story (ファーストビュー：ブラー＆純粋フェードイン)
+   ========================================================================== */
+.hero-story {
+    height: 100vh;
+    min-height: 100vh;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+    position: relative;
+}
+
+.setumei {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* メインタイトル：絶対改行なし (1行固定) */
+.takara {
+    font-family: "Shippori Mincho", serif;
+    font-size: clamp(2rem, 5.2vw, 4.2rem);
+    font-weight: 800;
+    color: #f8fafc;
+    white-space: nowrap;
+    text-shadow: 
+        0 4px 25px rgba(0, 0, 0, 0.95),
+        0 0 18px rgba(255, 255, 255, 0.2);
+    margin-bottom: 4px;
+    letter-spacing: 5px;
+    line-height: 1.2;
+}
+
+/* 英語サブタイトル：タイトルの下に小さく調和 */
+.bun {
+    font-family: "Cinzel", serif;
+    font-size: clamp(0.8rem, 1.5vw, 1.15rem);
+    font-weight: 700;
+    color: #94a3b8;
+    letter-spacing: 6px;
+    margin-top: 4px;
+    margin-bottom: 32px;
+    text-transform: uppercase;
+    opacity: 0.75;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+/* ストーリー本文 */
+.bun2 {
+    font-family: "Shippori Mincho", serif;
+    font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+    font-weight: 500;
+    color: #e2e8f0;
+    line-height: 2.2;
+    letter-spacing: 2px;
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: inline-block;
+    padding: 28px 45px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+}
+
+.bun2 p {
+    margin: 6px 0;
+}
+
+/* ぼやけた透明状態からのじわっと浮き上がり演出 (移動なし) */
+.anim-fade {
+    opacity: 0;
+    filter: blur(14px);
+    will-change: opacity, filter;
+}
+
+.takara.anim-fade {
+    animation: pureBlurFadeIn 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+.bun.anim-fade {
+    animation: pureBlurFadeIn 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+}
+
+.bun2.anim-fade {
+    animation: pureBlurFadeIn 1.6s cubic-bezier(0.16, 1, 0.3, 1) 1.0s forwards;
+}
+
+.scroll-indicator.anim-fade {
+    animation: pureBlurFadeIn 1.6s cubic-bezier(0.16, 1, 0.3, 1) 1.4s forwards;
+}
+
+/* スクロールインジケーター */
+.scroll-indicator {
+    position: absolute;
+    bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0.6;
+}
+
+.scroll-arrow {
+    font-size: 1.8rem;
+    color: #94a3b8;
+    animation: bounceDown 2.2s infinite ease-in-out;
+}
+
+/* ==========================================================================
+   Section 2: Game Stage (画面いっぱいに広がる大迫力表示)
+   ========================================================================== */
+.game-stage {
+    height: 100vh;
+    min-height: 100vh;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 15px 10px;
+    position: relative;
+}
+
+.main-stage {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+}
+
+.main {
+    width: 95%;
+    max-width: 1150px;
+    height: 56vh;
+    min-height: 340px;
+    max-height: 600px;
+    /* 浮いた黒い枠を撤廃し、地図の外周に自然に馴染む透明な影だけに */
+    background: transparent;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 地図・手がかり画像のダイナミック大迫力表示 */
+.main img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.7));
+    transition: opacity 0.35s ease;
+    animation: fadeIn 0.45s ease-out forwards;
+}
+
+.tizu {
+    position: relative;
+    z-index: 2;
+}
+
+.hihou {
+    position: relative;
+    z-index: 3;
+}
+
+/* ==========================================================================
+   Buttons Area - 自然でスタイリッシュなカードラック配置
+   ========================================================================== */
+.controls-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+/* 自然な横並びの探索カードラック */
+.button-rack {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 18px;
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+/* やま・みず・うみ それぞれのボタンと対応する???を縦に束ねるペア */
+.btn-pair {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ボタン基本構造 */
+.btn, .btn2 {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    outline: none;
+    cursor: pointer;
+    padding: 8px 8px 4px;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 14px;
+    box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* ボタン画像 (.Btn) */
+.Btn {
+    width: 140px;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+    transition: filter 0.25s ease;
+}
+
+/* ホバー & アクティブ効果 */
+.btn:hover, .btn2:hover {
+    transform: translateY(-6px) scale(1.06);
+    background: rgba(255, 255, 255, 0.16);
+    box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.btn:hover .Btn, .btn2:hover .Btn {
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.6)) brightness(1.1);
+}
+
+.btn:active, .btn2:active {
+    transform: translateY(2px) scale(0.96);
+    background: rgba(0, 0, 0, 0.15);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* 秘宝ボタン群 */
+.secret-rack {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    width: 100%;
+    max-width: 600px;
+    margin-top: 4px;
+}
+
+.btn2:not(.hide) {
+    animation: secretFadeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ==========================================================================
+   Keyframe Animations
+   ========================================================================== */
+@keyframes pureBlurFadeIn {
+    0% {
+        opacity: 0;
+        filter: blur(14px);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes secretFadeIn {
+    from {
+        opacity: 0;
+        filter: blur(6px);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes bounceDown {
+    0%, 100% { transform: translateY(0); opacity: 0.4; }
+    50% { transform: translateY(8px); opacity: 0.8; }
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+@media (max-width: 650px) {
+    .takara {
+        font-size: clamp(1.4rem, 5.2vw, 2.2rem);
+    }
+
+    .bun2 {
+        padding: 18px 20px;
+        font-size: 1rem;
+        line-height: 1.95;
+    }
+
+    .main {
+        width: 98%;
+        height: 44vh;
+        min-height: 250px;
+        padding: 6px;
+    }
+
+    .button-rack, .secret-rack {
+        gap: 10px;
+    }
+
+    .Btn {
+        width: 95px;
+    }
+}

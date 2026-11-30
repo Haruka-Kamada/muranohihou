@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宝の地図 - 村に眠る秘宝</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.js"
+            integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
+            crossorigin="anonymous"></script>
+    <style>
+        .hide {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="darkOverlay"></div>
+    <div class="page-wrapper">
+        <!-- 1. ファーストビュー：ブラーフェードインでじわっと浮き出るテキスト -->
+        <section class="hero-story">
+            <header class="setumei">
+                <h1 class="takara anim-fade">村に眠る秘宝のありか</h1>
+                <p class="bun anim-fade">Seek Mysterious Treasures</p>
+                <div class="bun2 anim-fade">
+                    <p>500年前に星が落ちたと言われる村</p>
+                    <p>ここには神秘的な、或いは狂気的な秘宝が眠っている。</p>
+                    <p>村の地図を頼りに秘宝を手に入れよう。</p>
+                </div>
+            </header>
+
+            <div class="scroll-indicator anim-fade" aria-hidden="true">
+                <span class="scroll-arrow">↓</span>
+            </div>
+        </section>
+
+        <!-- 2. セカンドビュー：大迫力で画面いっぱいに広がる地図・探検ステージ -->
+        <section class="game-stage">
+            <main class="main-stage">
+                <div class="main">
+                    <img class="tizu" id="mura" src="img/地図1.PNG" alt="村の地図">
+
+                    <img class="hihou" id="ida" src="img/いだ.PNG" alt="井戸の手がかり">
+                    <img class="hihou" id="misido" src="img/みしど.PNG" alt="みしドの手がかり">
+                    <img class="hihou" id="saza" src="img/さざ.PNG" alt="さざの手がかり">
+
+                    <img class="hihou" id="ida2" src="img/ida.PNG" alt="井戸の秘宝">
+                    <img class="hihou" id="misido2" src="img/misido.PNG" alt="みしドの秘宝">
+                    <img class="hihou" id="saza2" src="img/saza.PNG" alt="さざの秘宝">
+                </div>
+            </main>
+
+            <!-- 操作ボタンエリア：各ボタンと対応する???が縦に並ぶペア構造 -->
+            <div class="controls-section">
+                <div class="button-rack">
+                    <!-- やまペア -->
+                    <div class="btn-pair">
+                        <button class="btn" id="やまBtn" aria-label="やまを探索">
+                            <img class="Btn" src="img/やま.PNG" alt="やま">
+                        </button>
+                        <button class="btn2" id="yamaBtn" aria-label="やまの秘宝">
+                            <img class="Btn" src="img/hate.PNG" alt="秘密">
+                        </button>
+                    </div>
+                    <!-- みずペア -->
+                    <div class="btn-pair">
+                        <button class="btn" id="みずBtn" aria-label="みずを探索">
+                            <img class="Btn" src="img/みず.PNG" alt="みず">
+                        </button>
+                        <button class="btn2" id="mizuBtn" aria-label="みずの秘宝">
+                            <img class="Btn" src="img/hate.PNG" alt="秘密">
+                        </button>
+                    </div>
+                    <!-- うみペア -->
+                    <div class="btn-pair">
+                        <button class="btn" id="うみBtn" aria-label="うみを探索">
+                            <img class="Btn" src="img/うみ.PNG" alt="うみ">
+                        </button>
+                        <button class="btn2" id="umiBtn" aria-label="うみの秘宝">
+                            <img class="Btn" src="img/hate.PNG" alt="秘密">
+                        </button>
+                    </div>
+                    <!-- むら (対応する???なし) -->
+                    <div class="btn-pair">
+                        <button class="btn" id="むらBtn" aria-label="むらに戻る">
+                            <img class="Btn" src="img/むら.PNG" alt="むら">
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            $('.hihou').addClass("hide");
+            $(".btn2").addClass("hide");
+
+            // 訪問状況フラグ
+            let visited = {
+                yama: false,
+                mizu: false,
+                umi: false
+            };
+
+            function checkUnlock() {
+                if (visited.yama && visited.mizu && visited.umi) {
+                    $(".btn2").removeClass("hide");
+                }
+            }
+
+            $("#やまBtn").on("click", function(){
+                $("body").removeClass("is-dark");
+                $(".main img").addClass("hide");
+                $("#ida").removeClass("hide");
+                visited.yama = true;
+                checkUnlock();
+            });
+
+            $("#みずBtn").on("click", function(){
+                $("body").removeClass("is-dark");
+                $(".main img").addClass("hide");
+                $("#misido").removeClass("hide");
+                visited.mizu = true;
+                checkUnlock();
+            });
+
+            $("#うみBtn").on("click", function(){
+                $("body").removeClass("is-dark");
+                $(".main img").addClass("hide");
+                $("#saza").removeClass("hide");
+                visited.umi = true;
+                checkUnlock();
+            });
+
+            $("#むらBtn").on("click", function(){
+                $("body").removeClass("is-dark");
+                $(".main img").addClass("hide");
+                $("#mura").removeClass("hide");
+            });
+
+            // 秘宝ボタン (???ボタン) - クリックで背景を暗転させる
+            $("#yamaBtn").on("click", function(){
+                $("body").addClass("is-dark");
+                $(".main img").addClass("hide");
+                $("#ida2").removeClass("hide");
+            });
+
+            $("#mizuBtn").on("click", function(){
+                $("body").addClass("is-dark");
+                $(".main img").addClass("hide");
+                $("#misido2").removeClass("hide");
+            });
+
+            $("#umiBtn").on("click", function(){
+                $("body").addClass("is-dark");
+                $(".main img").addClass("hide");
+                $("#saza2").removeClass("hide");
+            });
+        });
+    </script>
+</body>
+</html>

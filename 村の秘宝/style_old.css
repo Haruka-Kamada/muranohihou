@@ -1,0 +1,123 @@
+@charset "utf-8";
+@import url('https://fonts.googleapis.com/css2?family=Yusei+Magic&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Edu+AU+VIC+WA+NT+Pre:wght@400..700&display=swap');
+
+body{
+    background-image:url(../img/kabe.png) ;
+    background-size: cover;
+    background-repeat: no-repeat;
+    
+   }
+
+.setumei{
+/* line-height: 5px; */
+margin-bottom: 10px;
+}
+
+.takara{
+    font-family: "Yusei Magic", sans-serif;
+    font-size: 75px;
+/* color: black; */
+    color: #16195c;
+    text-align: center;
+    margin-bottom: 0px;
+    padding-top: 25px; 
+    
+}
+
+.bun{
+    font-family: "Edu AU VIC WA NT Pre", cursive;
+    font-size: 31px;
+    /* color:#c41a0d;*/
+    color: #16195c;
+    text-align: center;
+    letter-spacing: 1px;
+   margin-top: -2px;
+   margin-bottom: 17px;
+}
+.bun2{
+    font-family: "Yusei Magic", sans-serif;
+    font-size: 25px;
+    /* color:#c41a0d; */
+ color: #16195c;
+    text-align: center;
+    margin-bottom: 20px;
+    padding-top: 15px; 
+    
+    
+
+}
+
+.main{
+    
+     text-align: center;
+    margin: 0 auto;
+}
+
+#tizu{
+    position: absolute;
+    z-index: 1;
+    padding: 20px;
+    right: 50%;
+    left: 50%;
+}
+
+.container{
+   display: flex;
+   justify-content: center;
+   width: 500px;
+    height: auto;
+    margin: auto;
+    margin-top: 20px;
+   margin-bottom: 40px;
+}
+
+.container2{
+    display: flex;
+    justify-content: center;
+    width: 500px;
+     height: auto;
+     margin: auto;
+     margin-top: 20px;
+    margin-bottom: 40px;
+ }
+ 
+ 
+
+
+   .btn{
+    width: 100px;
+    display: flex;
+    justify-content: center;
+
+    margin-left: 5px;
+    margin-right: 5px;
+   }
+
+   .btn2{
+    /* position: absolute; */
+    width: 100px;
+    display: flex;
+    justify-content: center;
+
+    margin-top: -5px;
+    margin-left: 5px;
+    margin-right: 5px;
+   }
+
+  .Btn{
+    
+    justify-content: center;
+    width: 180px;
+    height: auto;
+  }
+
+.hihou{
+    text-align: center;
+    /*position: absolute;*/
+    /*padding: 20px;
+    position: absolute;
+    right: 50%;
+    left: 50%;*/
+
+  }

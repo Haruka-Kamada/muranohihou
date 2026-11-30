@@ -1,0 +1,147 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>宝の地図</title>
+    <link rel="stylesheet" href="css/style.css">
+   <script src="https://code.jquery.com/jquery-3.7.1.js"
+  integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
+  crossorigin="anonymous"></script>
+  
+<style>
+    .hide{
+        display: none;
+    }
+  </style>
+  
+</head>
+
+<body>
+    <div class="setumei">
+        <p class="takara">村に眠る秘宝のありか</p>
+        <p class="bun">Seek mystrrious treasures</p>
+        <div class="bun2">
+            <p>500年前に星が落ちたと言われる村</p>
+            <p>ここには神秘的な、或いは狂気的な秘宝が眠っている。</p>
+            <p>村の地図を頼りに秘宝手にしよう。</p>
+
+        </div>
+        
+    </div>
+
+   <div class="main" >
+
+    <img class="tizu" id="mura" src="img/地図1.PNG" alt="">
+
+    
+    <img class="hihou" id="ida" src="img/いだ.PNG" alt="">
+    <img class="hihou" id="misido" src="img/みしド.PNG" alt="">
+    <img class="hihou" id="saza" src="img/さざ.PNG" alt="">
+
+    <img class="hihou" id="ida2" src="img/ida.PNG" alt="">
+    <img class="hihou" id="misido2" src="img/misido.PNG" alt="">
+    <img class="hihou" id="saza2" src="img/saza.PNG" alt="">
+
+
+     </div>
+
+    <div  class="container">
+
+         <button  class="btn"id="やまBtn"> <img class="Btn"src="img/やま.PNG" alt=""></button>
+     <button  class="btn"id="みずBtn"> <img class="Btn"src="img/みず.PNG" alt=""></button>
+     <button  class="btn"id="うみBtn"><img class="Btn"src="img/うみ.PNG" alt=""></button>
+
+     <button  class="btn"id="むらBtn"><img class="Btn"src="img/むら.PNG" alt=""></button>
+
+    </div>
+   
+
+    <div  class="container2">
+
+         <button  class="btn2"id="yamaBtn"> <img class="Btn"src="img/hate.PNG" alt=""></button>
+       <button  class="btn2"id="mizuBtn"> <img class="Btn"src="img/hate.PNG" alt=""></button>
+       <button  class="btn2"id="umiBtn"><img class="Btn"src="img/hate.PNG" alt=""></button>
+  
+       
+      </div>
+     
+
+
+
+<script>
+    // ↓htmlの読み込みが終わったタイミングで表示
+     $(document).ready(function() {
+        $('.hihou').addClass("hide");
+         $(".btn2").addClass("hide");
+
+        $("#やまBtn").on("click", function(){
+            /*$("#mura,#misido, #saza").addClass("hide");*/
+            $(".main img").addClass("hide");
+            $("#ida").removeClass("hide");
+            $("#yamaBtn").removeClass("hide");
+            $("#mizuBtn,#umiBtn").addClass("hide");
+        });
+
+
+         $("#みずBtn").on("click", function(){
+            // alert("aii")
+            // $("#mura,#ida, #saza").addClass("hide");
+            $(".main img").addClass("hide");
+            $("#misido").removeClass("hide");
+            $("#mizuBtn").removeClass("hide");
+            $("#yamaBtn,#umiBtn").addClass("hide");
+        });
+
+        $("#うみBtn").on("click", function(){
+            // $("#mura,#misido, #ida").addClass("hide");
+            $(".main img").addClass("hide");
+            $("#saza").removeClass("hide");
+            $("#umiBtn").removeClass("hide");
+            $("#mizuBtn,#yamaBtn").addClass("hide");
+         });
+
+         $("#むらBtn").on("click", function(){
+            // $("#misido, #ida,misido").addClass("hide");
+            $(".main img").addClass("hide");
+            $("#mura").removeClass("hide");
+            $("#mizuBtn,#yamaBtn,#umiBtn").addClass("hide");
+         });
+
+
+
+
+         $("#yamaBtn").on("click", function(){
+            /*$("#mura,#misido, #saza").addClass("hide");*/
+            $(".main img").addClass("hide");
+           
+            $("#ida2").removeClass("hide");
+        });
+
+        $("#mizuBtn").on("click", function(){
+            /*$("#mura,#misido, #saza").addClass("hide");*/
+            $(".main img").addClass("hide");
+            $("#misido2").removeClass("hide");
+        });
+
+        $("#umiBtn").on("click", function(){
+            /*$("#mura,#misido, #saza").addClass("hide");*/
+            $(".main img").addClass("hide");
+            $("#saza2").removeClass("hide");
+        });
+
+
+
+
+
+    });
+
+
+
+
+
+
+
+</script>
+
+</body>
+
+</html>
